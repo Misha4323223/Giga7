@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional, Tuple
 import math
 from dataclasses import dataclass, asdict
+from personal_facts_cache import PersonalFactsCache
 
 
 @dataclass
@@ -58,6 +59,9 @@ class VectorMemory:
         self.max_memories = 1000  # Максимальное количество записей
         self.decay_factor = 0.95  # Фактор забывания
         
+        # **НОВИНКА: Быстрый кэш персональных фактов по принципу ChatGPT-5**
+        self.facts_cache = PersonalFactsCache()
+        
         # Векторные представления для семантического поиска
         self.semantic_vectors = {}
         
@@ -65,6 +69,7 @@ class VectorMemory:
         self.load_memory()
         
         logging.info(f"Векторная память инициализирована. Загружено записей: {len(self.memories)}")
+        logging.info(f"Загружено {len(self.facts_cache.facts)} персональных фактов")
     
     def add_memory(self, user_message: str, bot_response: str, semantic_analysis: Any) -> str:
         """Добавление новой записи в память"""
@@ -93,6 +98,11 @@ class VectorMemory:
             access_count=0,
             last_accessed=datetime.now()
         )
+        
+        # **НОВИНКА: Извлекаем персональные факты из сообщения**
+        extracted_facts = self.facts_cache.extract_facts_from_message(user_message, bot_response)
+        if extracted_facts:
+            logging.info(f"Извлечено {len(extracted_facts)} персональных фактов")
         
         # Добавляем в память
         self.memories.append(memory_entry)

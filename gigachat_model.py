@@ -72,6 +72,14 @@ class GigaChatModel:
     
     def generate_response(self, user_message, chat_history=None, kandinsky_service=None):
         """Генерация ответа от GigaChat с семантическим анализом и интеллектуальной обработкой"""
+        
+        # **НОВИНКА: Проверка команд управления памятью**
+        if hasattr(self, 'vector_memory') and self.vector_memory:
+            if self.vector_memory.facts_cache.is_memory_command(user_message):
+                memory_response = self.vector_memory.facts_cache.handle_memory_command(user_message)
+                if memory_response:
+                    return memory_response
+        
         if not self.model_loaded:
             return "Ошибка: GigaChat API не настроен. Проверьте API ключ."
         
@@ -383,11 +391,9 @@ class GigaChatModel:
         
         # **УЛУЧШЕНИЕ #1: Получаем релевантный контекст из памяти**
         relevant_context = ""
-        personal_facts = {}
         
         if hasattr(self, 'vector_memory') and self.vector_memory:
             relevant_context = self.vector_memory.get_relevant_context(user_message, max_context_length=400)
-            personal_facts = self.vector_memory.get_personal_facts()
         
         # Базовое системное сообщение с учетом поиска и возможностей генерации изображений
         system_content = """Ты AI-ассистент с возможностями поиска в интернете и генерации изображений через Kandinsky 3.0.
@@ -426,16 +432,13 @@ class GigaChatModel:
 
 **ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ:**"""
         
-        # **УЛУЧШЕНИЕ #2: Добавляем персональные факты в промпт**
-        if personal_facts:
-            if 'name' in personal_facts:
-                system_content += f"\n- Имя пользователя: {personal_facts['name']}"
-            if 'brand' in personal_facts:
-                system_content += f"\n- Бренд/компания: {personal_facts['brand']}"
-            if 'location' in personal_facts:
-                system_content += f"\n- Местоположение: {personal_facts['location']}"
-        else:
-            system_content += "\n- Персональная информация пока не собрана"
+        # **УЛУЧШЕНИЕ #2: Добавляем персональные факты из быстрого кэша**
+        facts_context = ""
+        if hasattr(self, 'vector_memory') and self.vector_memory:
+            facts_context = self.vector_memory.facts_cache.get_facts_context(max_length=250)
+        
+        system_content += f"""
+{facts_context}"""
             
         # **УЛУЧШЕНИЕ #3: Добавляем релевантный контекст**
         if relevant_context:

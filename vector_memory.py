@@ -196,7 +196,7 @@ class VectorMemory:
         """Получение релевантного контекста для текущего запроса"""
         
         # Ищем похожие записи
-        similar_memories = self.search_similar(current_query, limit=3, min_similarity=0.4)
+        similar_memories = self.search_similar(current_query, limit=3, min_similarity=0.3)
         
         if not similar_memories:
             return ""
@@ -206,8 +206,8 @@ class VectorMemory:
         total_length = 0
         
         for memory, similarity in similar_memories:
-            # Форматируем запись
-            context_part = f"[Ранее: {memory.user_message[:100]}{'...' if len(memory.user_message) > 100 else ''}]"
+            # Форматируем запись с более детальной информацией
+            context_part = f"[Контекст: {memory.user_message} -> {memory.bot_response[:150]}{'...' if len(memory.bot_response) > 150 else ''}]"
             
             if total_length + len(context_part) <= max_context_length:
                 context_parts.append(context_part)
@@ -216,6 +216,46 @@ class VectorMemory:
                 break
         
         return " | ".join(context_parts)
+    
+    def get_personal_facts(self) -> Dict[str, str]:
+        """Извлечение персональных фактов о пользователе"""
+        import re
+        facts = {}
+        
+        # Поиск имени пользователя
+        for memory in self.memories:
+            user_msg = memory.user_message.lower()
+            bot_response = memory.bot_response.lower()
+            
+            # Паттерны для имени
+            name_patterns = [
+                r'зови меня ([а-яё]+)',
+                r'меня зовут ([а-яё]+)',
+                r'мое имя ([а-яё]+)',
+                r'я ([а-яё]+)',
+            ]
+            
+            for pattern in name_patterns:
+                match = re.search(pattern, user_msg, re.IGNORECASE)
+                if match:
+                    name = match.group(1).capitalize()
+                    facts['name'] = name
+                    break
+            
+            # Поиск информации о бренде/компании
+            if 'бренд' in user_msg and 'называется' in user_msg:
+                # Извлекаем название бренда
+                brand_match = re.search(r'называется ([а-яё\w]+)', user_msg, re.IGNORECASE)
+                if brand_match:
+                    facts['brand'] = brand_match.group(1)
+            
+            # Поиск местоположения
+            if 'находимся в' in user_msg or 'живу в' in user_msg:
+                location_match = re.search(r'в ([а-яё\-]+)', user_msg, re.IGNORECASE)
+                if location_match:
+                    facts['location'] = location_match.group(1)
+        
+        return facts
     
     def _vectorize_memory(self, memory: MemoryEntry) -> List[float]:
         """Создание векторного представления записи памяти"""

@@ -79,7 +79,8 @@ class SemanticAnalyzer:
                 r'определение|объясни|как работает',
                 r'последняя версия|новая версия|обновление|выпуск',
                 r'когда|где|почему|зачем|сколько',
-                r'статистика|рейтинг|сравнение'
+                r'статистика|рейтинг|сравнение',
+                r'найди|поищи|узнай'
             ],
             RequestType.IMAGE: [
                 r'нарисуй|создай изображение|сгенерируй изображение|создай картинку',
@@ -151,7 +152,9 @@ class SemanticAnalyzer:
                 'core_words': ['привет', 'дела', 'мнение', 'думаешь', 'считаешь', 'анекдот', 'шутка'],
                 'greeting_words': ['привет', 'здравствуй', 'добро', 'утро', 'день', 'вечер', 'пока', 'досвидания'],
                 'opinion_words': ['думаешь', 'считаешь', 'мнение', 'взгляд', 'позиция', 'отношение'],
-                'casual_words': ['классно', 'круто', 'интересно', 'весело', 'скучно', 'нормально']
+                'casual_words': ['классно', 'круто', 'интересно', 'весело', 'скучно', 'нормально'],
+                'memory_words': ['помнишь', 'вспомни', 'помни', 'как меня зовут', 'мое имя'],
+                'personal_words': ['зови меня', 'меня зовут', 'называй', 'я']
             }
         }
     
@@ -241,7 +244,8 @@ class SemanticAnalyzer:
     def _classify_by_semantic_signatures(self, message: str) -> Tuple[RequestType, float]:
         """Классификация по семантическим подписям"""
         try:
-            message_words = self._extract_meaningful_words(message.lower())
+            message_lower = message.lower()
+            message_words = self._extract_meaningful_words(message_lower)
             message_word_set = set(message_words)
             
             max_score = 0
@@ -249,18 +253,36 @@ class SemanticAnalyzer:
             
             for request_type, signature in self.semantic_signatures.items():
                 score = 0
-                total_signature_words = 0
+                total_weight = 0
                 
                 # Подсчитываем совпадения по каждой категории слов в подписи
                 for category, words in signature.items():
-                    category_matches = len(message_word_set & set(words))
                     category_weight = self._get_category_weight(category)
-                    score += category_matches * category_weight
-                    total_signature_words += len(words)
+                    
+                    # Улучшенный поиск совпадений для фраз и слов
+                    matches = 0
+                    for word in words:
+                        if ' ' in word:  # Фразы
+                            if word in message_lower:
+                                matches += 3  # Фразы весят больше
+                        else:  # Отдельные слова
+                            if word in message_word_set:
+                                matches += 1
+                    
+                    if matches > 0:
+                        # Улучшенная нормализация
+                        category_score = min(matches / max(len(words), 1), 2.0)
+                        score += category_score * category_weight
+                        total_weight += category_weight
                 
-                # Нормализуем счет
-                if total_signature_words > 0:
-                    normalized_score = score / (total_signature_words * 0.5)  # Нормализация
+                # Нормализуем счет только если есть совпадения
+                if total_weight > 0:
+                    normalized_score = score / total_weight
+                    
+                    # Бонус за множественные совпадения
+                    if normalized_score > 0.4:
+                        normalized_score = min(normalized_score * 1.15, 1.0)
+                    
                     if normalized_score > max_score:
                         max_score = normalized_score
                         best_type = request_type
@@ -287,17 +309,20 @@ class SemanticAnalyzer:
         """Получение веса для категории слов"""
         weights = {
             'core_words': 3.0,        # Основные слова имеют максимальный вес
-            'action_words': 2.5,      # Слова действия очень важны
-            'question_words': 2.0,    # Вопросительные слова важны
-            'tech_words': 2.0,        # Технические термины важны
-            'topic_indicators': 1.8,  # Индикаторы темы
-            'style_words': 1.5,       # Стилистические слова
-            'problem_indicators': 2.2, # Индикаторы проблем
-            'greeting_words': 1.3,    # Приветствия менее значимы
+            'action_words': 2.8,      # Слова действия очень важны
+            'question_words': 2.2,    # Вопросительные слова важны
+            'tech_words': 2.5,        # Технические термины важны
+            'topic_indicators': 2.0,  # Индикаторы темы
+            'style_words': 1.8,       # Стилистические слова
+            'problem_indicators': 2.5, # Индикаторы проблем
+            'greeting_words': 2.3,    # Приветствия важны для диалогов
             'descriptive': 1.2,       # Описательные слова
-            'genre_words': 1.7,       # Жанровые слова
-            'opinion_words': 1.4,     # Слова мнения
-            'casual_words': 1.1       # Разговорные слова
+            'genre_words': 2.0,       # Жанровые слова
+            'opinion_words': 1.8,     # Слова мнения
+            'casual_words': 1.2,      # Разговорные слова
+            'memory_words': 3.0,      # Новая категория - слова памяти
+            'personal_words': 2.8,    # Новая категория - персональные слова
+            'discussion_words': 1.5   # Слова обсуждения
         }
         return weights.get(category, 1.0)
     

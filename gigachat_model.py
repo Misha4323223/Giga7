@@ -381,6 +381,14 @@ class GigaChatModel:
         """Подготовка сообщений для GigaChat API с семантической адаптацией"""
         messages = []
         
+        # **УЛУЧШЕНИЕ #1: Получаем релевантный контекст из памяти**
+        relevant_context = ""
+        personal_facts = {}
+        
+        if hasattr(self, 'vector_memory') and self.vector_memory:
+            relevant_context = self.vector_memory.get_relevant_context(user_message, max_context_length=400)
+            personal_facts = self.vector_memory.get_personal_facts()
+        
         # Базовое системное сообщение с учетом поиска и возможностей генерации изображений
         system_content = """Ты AI-ассистент с возможностями поиска в интернете и генерации изображений через Kandinsky 3.0.
 
@@ -414,7 +422,29 @@ class GigaChatModel:
 - НЕ говори "не могу генерировать изображения" - ты можешь!
 - Сначала определи тип запроса, потом действуй соответственно.
 
-Отвечай на русском языке кратко и по существу."""
+Отвечай на русском языке кратко и по существу.
+
+**ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ:**"""
+        
+        # **УЛУЧШЕНИЕ #2: Добавляем персональные факты в промпт**
+        if personal_facts:
+            if 'name' in personal_facts:
+                system_content += f"\n- Имя пользователя: {personal_facts['name']}"
+            if 'brand' in personal_facts:
+                system_content += f"\n- Бренд/компания: {personal_facts['brand']}"
+            if 'location' in personal_facts:
+                system_content += f"\n- Местоположение: {personal_facts['location']}"
+        else:
+            system_content += "\n- Персональная информация пока не собрана"
+            
+        # **УЛУЧШЕНИЕ #3: Добавляем релевантный контекст**
+        if relevant_context:
+            system_content += f"""
+
+**РЕЛЕВАНТНЫЙ КОНТЕКСТ ИЗ ПРЕДЫДУЩИХ ДИАЛОГОВ:**
+{relevant_context}
+
+Используй этот контекст для более персонализированных и точных ответов."""
         
         # **Этап 6: Адаптация промптов под Intent Mode**
         if strategy:

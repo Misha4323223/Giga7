@@ -108,8 +108,8 @@
         "low_confidence"
       ],
       "importance_score": 0.3456,
-      "access_count": 32,
-      "last_accessed": "2025-08-14T11:29:25.589325"
+      "access_count": 34,
+      "last_accessed": "2025-08-14T11:44:36.979740"
     },
     {
       "id": "mem_1755106753875",
@@ -801,8 +801,8 @@
         "low_confidence"
       ],
       "importance_score": 0.434,
-      "access_count": 2,
-      "last_accessed": "2025-08-14T11:29:25.589325"
+      "access_count": 4,
+      "last_accessed": "2025-08-14T11:44:36.979739"
     },
     {
       "id": "mem_1755170967243",
@@ -822,13 +822,34 @@
         "low_confidence"
       ],
       "importance_score": 0.4144,
+      "access_count": 2,
+      "last_accessed": "2025-08-14T11:44:36.979738"
+    },
+    {
+      "id": "mem_1755171878857",
+      "content": "Зови меня Миша -> Миша, понял. Теперь точно запомню!",
+      "timestamp": "2025-08-14T11:44:38.857922",
+      "user_message": "Зови меня Миша",
+      "bot_response": "Миша, понял. Теперь точно запомню!",
+      "semantic_type": "conversation",
+      "confidence": 0.8624999999999998,
+      "keywords": [
+        "зови",
+        "меня",
+        "миша"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "high_confidence"
+      ],
+      "importance_score": 0.59795,
       "access_count": 0,
-      "last_accessed": "2025-08-14T11:29:27.243488"
+      "last_accessed": "2025-08-14T11:44:38.857924"
     }
   ],
   "metadata": {
-    "total_memories": 37,
-    "last_updated": "2025-08-14T11:29:27.245123",
+    "total_memories": 38,
+    "last_updated": "2025-08-14T11:44:38.863063",
     "max_memories": 1000
   }
 }

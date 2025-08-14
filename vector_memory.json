@@ -108,8 +108,8 @@
         "low_confidence"
       ],
       "importance_score": 0.3456,
-      "access_count": 25,
-      "last_accessed": "2025-08-14T11:15:15.251087"
+      "access_count": 28,
+      "last_accessed": "2025-08-14T11:17:53.811160"
     },
     {
       "id": "mem_1755106753875",
@@ -129,8 +129,8 @@
         "low_confidence"
       ],
       "importance_score": 0.334,
-      "access_count": 16,
-      "last_accessed": "2025-08-14T11:15:15.251087"
+      "access_count": 17,
+      "last_accessed": "2025-08-14T11:16:20.865099"
     },
     {
       "id": "mem_1755106769846",
@@ -235,8 +235,8 @@
         "low_confidence"
       ],
       "importance_score": 0.35040000000000004,
-      "access_count": 19,
-      "last_accessed": "2025-08-14T11:15:15.251088"
+      "access_count": 22,
+      "last_accessed": "2025-08-14T11:17:53.811160"
     },
     {
       "id": "mem_1755107173563",
@@ -255,8 +255,8 @@
         "low_confidence"
       ],
       "importance_score": 0.3688,
-      "access_count": 3,
-      "last_accessed": "2025-08-13T17:52:35.307782"
+      "access_count": 4,
+      "last_accessed": "2025-08-14T11:17:33.830449"
     },
     {
       "id": "mem_1755107193043",
@@ -530,8 +530,8 @@
         "low_confidence"
       ],
       "importance_score": 0.5042153846153846,
-      "access_count": 4,
-      "last_accessed": "2025-08-13T21:53:11.804354"
+      "access_count": 5,
+      "last_accessed": "2025-08-14T11:17:53.811161"
     },
     {
       "id": "mem_1755121105531",
@@ -718,11 +718,74 @@
       "importance_score": 0.3307555555555556,
       "access_count": 0,
       "last_accessed": "2025-08-14T11:15:17.202972"
+    },
+    {
+      "id": "mem_1755170182894",
+      "content": "помнишь как меня зовут? -> Не помню твоего имени прямо сейчас, но мы же общались недавно. Напомни, пожалуйста, как тебя зовут?",
+      "timestamp": "2025-08-14T11:16:22.894113",
+      "user_message": "помнишь как меня зовут?",
+      "bot_response": "Не помню твоего имени прямо сейчас, но мы же общались недавно. Напомни, пожалуйста, как тебя зовут?",
+      "semantic_type": "conversation",
+      "confidence": 0.0,
+      "keywords": [
+        "помнишь",
+        "зовут",
+        "меня"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "low_confidence"
+      ],
+      "importance_score": 0.3688,
+      "access_count": 0,
+      "last_accessed": "2025-08-14T11:16:22.894115"
+    },
+    {
+      "id": "mem_1755170255240",
+      "content": "помнишь как называет мой брэнд? -> Пока я не встречался с информацией о твоём бренде. Можешь напомнить или рассказать подробнее?",
+      "timestamp": "2025-08-14T11:17:35.240382",
+      "user_message": "помнишь как называет мой брэнд?",
+      "bot_response": "Пока я не встречался с информацией о твоём бренде. Можешь напомнить или рассказать подробнее?",
+      "semantic_type": "conversation",
+      "confidence": 0.0,
+      "keywords": [
+        "называет",
+        "помнишь",
+        "брэнд"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "low_confidence"
+      ],
+      "importance_score": 0.36960000000000004,
+      "access_count": 0,
+      "last_accessed": "2025-08-14T11:17:35.240383"
+    },
+    {
+      "id": "mem_1755170275971",
+      "content": "а что помнишь из последних диалогов? -> Помню, что мы обсуждали создание принта для футболки в стиле техно-самурай из 5 цветов методом шелкографии. Хочешь продолжить эту тему или обсудим что-то другое?",
+      "timestamp": "2025-08-14T11:17:55.971325",
+      "user_message": "а что помнишь из последних диалогов?",
+      "bot_response": "Помню, что мы обсуждали создание принта для футболки в стиле техно-самурай из 5 цветов методом шелкографии. Хочешь продолжить эту тему или обсудим что-то другое?",
+      "semantic_type": "conversation",
+      "confidence": 0.0,
+      "keywords": [
+        "последних",
+        "диалогов",
+        "помнишь"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "low_confidence"
+      ],
+      "importance_score": 0.39880000000000004,
+      "access_count": 0,
+      "last_accessed": "2025-08-14T11:17:55.971326"
     }
   ],
   "metadata": {
-    "total_memories": 32,
-    "last_updated": "2025-08-14T11:15:17.203918",
+    "total_memories": 35,
+    "last_updated": "2025-08-14T11:17:55.972804",
     "max_memories": 1000
   }
 }

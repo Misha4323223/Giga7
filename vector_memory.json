@@ -108,8 +108,8 @@
         "low_confidence"
       ],
       "importance_score": 0.3456,
-      "access_count": 28,
-      "last_accessed": "2025-08-14T11:17:53.811160"
+      "access_count": 32,
+      "last_accessed": "2025-08-14T11:29:25.589325"
     },
     {
       "id": "mem_1755106753875",
@@ -129,8 +129,8 @@
         "low_confidence"
       ],
       "importance_score": 0.334,
-      "access_count": 17,
-      "last_accessed": "2025-08-14T11:16:20.865099"
+      "access_count": 21,
+      "last_accessed": "2025-08-14T11:29:25.589326"
     },
     {
       "id": "mem_1755106769846",
@@ -235,8 +235,8 @@
         "low_confidence"
       ],
       "importance_score": 0.35040000000000004,
-      "access_count": 22,
-      "last_accessed": "2025-08-14T11:17:53.811160"
+      "access_count": 24,
+      "last_accessed": "2025-08-14T11:28:58.487065"
     },
     {
       "id": "mem_1755107173563",
@@ -781,11 +781,54 @@
       "importance_score": 0.39880000000000004,
       "access_count": 0,
       "last_accessed": "2025-08-14T11:17:55.971326"
+    },
+    {
+      "id": "mem_1755170940776",
+      "content": "точно не помнишь моё имя? -> К сожалению, конкретно твоё имя пока не всплывает в памяти. Но если подскажешь, буду рад познакомиться заново!",
+      "timestamp": "2025-08-14T11:29:00.776060",
+      "user_message": "точно не помнишь моё имя?",
+      "bot_response": "К сожалению, конкретно твоё имя пока не всплывает в памяти. Но если подскажешь, буду рад познакомиться заново!",
+      "semantic_type": "conversation",
+      "confidence": 0.20000000000000004,
+      "keywords": [
+        "помнишь",
+        "точно",
+        "моё",
+        "имя"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "low_confidence"
+      ],
+      "importance_score": 0.434,
+      "access_count": 2,
+      "last_accessed": "2025-08-14T11:29:25.589325"
+    },
+    {
+      "id": "mem_1755170967243",
+      "content": "помнишь моё имя? -> Нет, конкретное имя не припоминаю. Если напомнишь — обязательно узнаю!",
+      "timestamp": "2025-08-14T11:29:27.243487",
+      "user_message": "помнишь моё имя?",
+      "bot_response": "Нет, конкретное имя не припоминаю. Если напомнишь — обязательно узнаю!",
+      "semantic_type": "conversation",
+      "confidence": 0.20000000000000004,
+      "keywords": [
+        "помнишь",
+        "моё",
+        "имя"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "low_confidence"
+      ],
+      "importance_score": 0.4144,
+      "access_count": 0,
+      "last_accessed": "2025-08-14T11:29:27.243488"
     }
   ],
   "metadata": {
-    "total_memories": 35,
-    "last_updated": "2025-08-14T11:17:55.972804",
+    "total_memories": 37,
+    "last_updated": "2025-08-14T11:29:27.245123",
     "max_memories": 1000
   }
 }

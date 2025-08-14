@@ -108,8 +108,8 @@
         "low_confidence"
       ],
       "importance_score": 0.3456,
-      "access_count": 24,
-      "last_accessed": "2025-08-13T21:53:11.804355"
+      "access_count": 25,
+      "last_accessed": "2025-08-14T11:15:15.251087"
     },
     {
       "id": "mem_1755106753875",
@@ -129,8 +129,8 @@
         "low_confidence"
       ],
       "importance_score": 0.334,
-      "access_count": 15,
-      "last_accessed": "2025-08-13T21:52:00.627042"
+      "access_count": 16,
+      "last_accessed": "2025-08-14T11:15:15.251087"
     },
     {
       "id": "mem_1755106769846",
@@ -235,8 +235,8 @@
         "low_confidence"
       ],
       "importance_score": 0.35040000000000004,
-      "access_count": 18,
-      "last_accessed": "2025-08-13T21:53:11.804355"
+      "access_count": 19,
+      "last_accessed": "2025-08-14T11:15:15.251088"
     },
     {
       "id": "mem_1755107173563",
@@ -698,11 +698,31 @@
       "importance_score": 0.686875,
       "access_count": 0,
       "last_accessed": "2025-08-13T21:53:14.580558"
+    },
+    {
+      "id": "mem_1755170117202",
+      "content": "привет! -> Привет! Привет! Как настроение?",
+      "timestamp": "2025-08-14T11:15:17.202971",
+      "user_message": "привет!",
+      "bot_response": "Привет! Привет! Как настроение?",
+      "semantic_type": "conversation",
+      "confidence": 0.3185185185185185,
+      "keywords": [
+        "привет"
+      ],
+      "context_tags": [
+        "type:conversation",
+        "casual",
+        "low_confidence"
+      ],
+      "importance_score": 0.3307555555555556,
+      "access_count": 0,
+      "last_accessed": "2025-08-14T11:15:17.202972"
     }
   ],
   "metadata": {
-    "total_memories": 31,
-    "last_updated": "2025-08-13T21:53:14.581946",
+    "total_memories": 32,
+    "last_updated": "2025-08-14T11:15:17.203918",
     "max_memories": 1000
   }
 }
